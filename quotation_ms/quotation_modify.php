@@ -74,6 +74,7 @@ function SaveValue($aFormValues){
 		$estimated_arrival_date	= trim($aFormValues['estimated_arrival_date']);
 		$ContractingModel		= trim($aFormValues['ContractingModel']);
 		$company_id				= trim($aFormValues['company_id']);
+		$cancel_notify			= trim($aFormValues['cancel_notify']);
 		/*
 		$completion_date		= trim($aFormValues['completion_date']);
 
@@ -90,40 +91,51 @@ function SaveValue($aFormValues){
 		$mDB = "";
 		$mDB = new MywebDB();
 
-		$Qry="UPDATE CaseManagement 
-				SET
-					status1                 = '$status1',
-					status2                 = '$status2',
-					engineering_qty         = '$engineering_qty',
-					std_layer_template_qty  = '$std_layer_template_qty',
-					roof_protrusion_template_qty = '$roof_protrusion_template_qty',
-					material_amt            = '$material_amt',
-					OEM_cost                = '$OEM_cost',
-					quotation_amt           = '$quotation_amt',
-					quotation_sended        = '$quotation_sended',
-					quotation_date          = '$quotation_date',
-					quotation_return_date   = CASE 
-												WHEN '$status2' = '已回簽' 
-													AND ('$quotation_return_date' = '' 
-														OR '$quotation_return_date' = '0000-00-00') 
-												THEN NOW() 
-												ELSE '$quotation_return_date' 
-											END,
-					estimated_arrival_date  = '$estimated_arrival_date',
-					ContractingModel        = '$ContractingModel',
-					company_id              = '$company_id',
-					makeby3                 = '$memberID',
-					last_modify3            = NOW()
-				WHERE auto_seq = '$auto_seq';";
+		$Qry = "UPDATE CaseManagement 
+            SET
+                status1                 = '$status1',
+                status2                 = '$status2',
+                engineering_qty         = '$engineering_qty',
+                std_layer_template_qty  = '$std_layer_template_qty',
+                roof_protrusion_template_qty = '$roof_protrusion_template_qty',
+                material_amt            = '$material_amt',
+                OEM_cost                = '$OEM_cost',
+                quotation_amt           = '$quotation_amt',
+                quotation_sended        = '$quotation_sended',
+                quotation_date          = '$quotation_date',
+                
+
+                quotation_return_date   = CASE 
+                                            WHEN '$status2' = '已回簽' 
+                                                AND ('$quotation_return_date' = '' OR '$quotation_return_date' = '0000-00-00' OR '$quotation_return_date' IS NULL) 
+                                            THEN NOW() 
+                                            ELSE '$quotation_return_date' 
+                                          END,
+
+                estimated_arrival_date  = '$estimated_arrival_date',
+
+
+                geto_order_date         = CASE 
+                                            WHEN '$estimated_arrival_date' != '' AND '$estimated_arrival_date' != '0000-00-00'
+                                            THEN DATE_SUB('$estimated_arrival_date', INTERVAL 7 MONTH)
+                                            ELSE NULL 
+                                          END,
+
+                ContractingModel        = '$ContractingModel',
+                company_id              = '$company_id',
+                cancel_notify           = '$cancel_notify',
+                makeby3                 = '$memberID',
+                last_modify3            = NOW()
+            WHERE auto_seq = '$auto_seq';";
 		$mDB->query($Qry);
 
-		$Qry="UPDATE CaseManagement set
-				geto_order_date = CASE 
-					WHEN (estimated_arrival_date IS NOT NULL OR estimated_arrival_date = '0000-00-00') AND geto_order_date IS NULL THEN DATE_SUB(estimated_arrival_date, INTERVAL 7 MONTH)
-					ELSE geto_order_date
-					END
-				where auto_seq = '$auto_seq'";
-		$mDB->query($Qry);
+		// $Qry="UPDATE CaseManagement set
+		// 		geto_order_date = CASE 
+		// 			WHEN (estimated_arrival_date IS NOT NULL OR estimated_arrival_date = '0000-00-00') AND geto_order_date IS NULL THEN DATE_SUB(estimated_arrival_date, INTERVAL 7 MONTH)
+		// 			ELSE geto_order_date
+		// 			END
+		// 		where auto_seq = '$auto_seq'";
+		// $mDB->query($Qry);
 
         $mDB->remove();
 
@@ -205,6 +217,13 @@ if ($total > 0) {
 
 	if ($quotation_sended=="Y")
 	  $m_quotation_sended = "checked=\"checked\"";
+
+
+	$cancel_notify = $row['cancel_notify'];
+
+	if ($cancel_notify=="Y")
+	  $m_cancel_notify = "checked=\"checked\"";
+
 
 }
 
@@ -397,6 +416,10 @@ $style_css
 									$select_status2
 								</select>
 							</div>
+							<div class="inline text-nowrap mb-1">
+								<input type="checkbox" class="inputtext" name="cancel_notify" id="cancel_notify" value="Y" $m_cancel_notify />
+								<label for="cancel_notify">取消通知</label>
+							</div>
 						</div> 
 					</div>
 					<div>
@@ -453,7 +476,7 @@ $style_css
 										</div>
 									</div>
 									<div class="myrow">
-										<div class="mycell code_class">評估建物棟數:</div>
+										<div class="mycell code_class">建物棟數:</div>
 										<div class="mycell blue weight">$buildings</div>
 									</div>
 									<!--
