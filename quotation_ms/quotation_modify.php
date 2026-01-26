@@ -125,7 +125,8 @@ function SaveValue($aFormValues){
                 company_id              = '$company_id',
                 cancel_notify           = '$cancel_notify',
                 makeby3                 = '$memberID',
-                last_modify3            = NOW()
+                last_modify3            = NOW(),
+				update_count3		= update_count3 + 1
             WHERE auto_seq = '$auto_seq';";
 		$mDB->query($Qry);
 
