@@ -130,6 +130,34 @@ function SaveValue($aFormValues){
             WHERE auto_seq = '$auto_seq';";
 		$mDB->query($Qry);
 
+		if($status1 == '已簽約'  ){
+			$Qry="UPDATE CaseManagement 
+				SET
+					makeby4              = '$memberID',
+					last_modify4         = NOW(),
+					update_count4		= update_count4 + 1,
+					makeby5              = '$memberID',
+					last_modify5         = NOW(),
+					update_count5		= update_count5 + 1
+					
+					
+				WHERE auto_seq = '$auto_seq';";
+				$mDB->query($Qry);
+		}
+
+		if($ContractingModel == '連工帶料(UH)' || $ContractingModel == '代工(WH)'){
+			$Qry="UPDATE CaseManagement 
+				SET
+					
+					makeby8              = '$memberID',
+					last_modify8         = NOW(),
+					update_count8		= update_count8 + 1
+				WHERE auto_seq = '$auto_seq';";
+				$mDB->query($Qry);
+		}
+				
+		
+
 		// $Qry="UPDATE CaseManagement set
 		// 		geto_order_date = CASE 
 		// 			WHEN (estimated_arrival_date IS NOT NULL OR estimated_arrival_date = '0000-00-00') AND geto_order_date IS NULL THEN DATE_SUB(estimated_arrival_date, INTERVAL 7 MONTH)
