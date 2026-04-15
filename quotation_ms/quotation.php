@@ -281,6 +281,7 @@ $list_view=<<<EOT
 				<th class="text-center text-nowrap vmiddle" style="width:17%;padding: 10px;background-color: #CBF3FC;">工程名稱</th>
 				<th class="text-center text-nowrap vmiddle" style="width:3%;padding: 10px;background-color: #CBF3FC;">區域</th>
 				<th class="text-center text-nowrap vmiddle" style="width:5%;padding: 10px;background-color: #CBF3FC;">案件編號</th>
+				<th class="text-center text-nowrap vmiddle" style="width:5%;padding: 10px;background-color: #CBF3FC;">經辦人員</th>
 				<th class="text-center text-nowrap vmiddle" style="width:5%;padding: 10px;background-color: #CBF3FC;">承攬模式</th>
 				<th class="text-center text-nowrap vmiddle" style="width:7%;padding: 10px;background-color: #CBF3FC;">所屬公司</th>
 				<th class="text-center text-nowrap vmiddle" style="width:5%;padding: 10px;background-color: #CBF3FC;">工程量(M2)</th>
@@ -444,12 +445,25 @@ $list_view
 
 				$('td:eq(4)', nRow).html( '<div id="'+case_id+'" class="d-flex justify-content-center align-items-center text-center size12 weight text-nowrap" style="height:auto;min-height:32px;">'+case_id+'</div>' );
 
+				
+
+				//經辦人員
+				var Handler_name = "";
+				if (aData[29] != null && aData[29] != "")
+					Handler_name = '<span class="size12 weight me-1 text-nowrap">'+aData[29]+'</span>';
+
+				var Handler = "";
+				if (aData[28] != null && aData[28] != "")
+					Handler = '<span class="size09">'+aData[28]+'</span>';
+
+				$('td:eq(5)', nRow).html( '<div class="d-flex justify-content-center align-items-center text-center" style="height:auto;min-height:32px;">'+Handler_name+Handler+'</div>' );
+
 				//承攬模式
 				var ContractingModel = "";
 				if (aData[22] != null && aData[22] != "")
 					ContractingModel = aData[22];
 
-				$('td:eq(5)', nRow).html( '<div class="d-flex justify-content-center align-items-center text-center text-nowrap" style="height:auto;min-height:32px;">'+ContractingModel+'</div>' );
+				$('td:eq(6)', nRow).html( '<div class="d-flex justify-content-center align-items-center text-center text-nowrap" style="height:auto;min-height:32px;">'+ContractingModel+'</div>' );
 
 				//所屬公司
 				var company_name = "";
@@ -464,7 +478,7 @@ $list_view
 				if (aData[23] != null && aData[23] != "")
 					company_id = '<div class="size09">'+aData[23]+'</div>';
 
-				$('td:eq(6)', nRow).html( '<div class="text-center" style="height:auto;min-height:32px;">'+company_name+company_id+'</div>' );
+				$('td:eq(7)', nRow).html( '<div class="text-center" style="height:auto;min-height:32px;">'+company_name+company_id+'</div>' );
 
 
 				//工程量(M2)
@@ -472,70 +486,70 @@ $list_view
 				if (aData[6] != null && aData[6] != "")
 					engineering_qty = number_format(aData[6]);
 
-				$('td:eq(7)', nRow).html( '<div class="d-flex justify-content-center align-items-center text-center size12 text-nowrap" style="height:auto;min-height:32px;">'+engineering_qty+'</div>' );
+				$('td:eq(8)', nRow).html( '<div class="d-flex justify-content-center align-items-center text-center size12 text-nowrap" style="height:auto;min-height:32px;">'+engineering_qty+'</div>' );
 
 				//標準層模板數量(M2)
 				var std_layer_template_qty = "";
 				if (aData[7] != null && aData[7] != "")
 					std_layer_template_qty = number_format(aData[7]);
 
-				$('td:eq(8)', nRow).html( '<div class="d-flex justify-content-center align-items-center text-center size12 text-nowrap" style="height:auto;min-height:32px;">'+std_layer_template_qty+'</div>' );
+				$('td:eq(9)', nRow).html( '<div class="d-flex justify-content-center align-items-center text-center size12 text-nowrap" style="height:auto;min-height:32px;">'+std_layer_template_qty+'</div>' );
 
 				//屋突層模板數量(M2)
 				var roof_protrusion_template_qty = "";
 				if (aData[8] != null && aData[8] != "")
 					roof_protrusion_template_qty = number_format(aData[8]);
 
-				$('td:eq(9)', nRow).html( '<div class="d-flex justify-content-center align-items-center text-center size12 text-nowrap" style="height:auto;min-height:32px;">'+roof_protrusion_template_qty+'</div>' );
+				$('td:eq(10)', nRow).html( '<div class="d-flex justify-content-center align-items-center text-center size12 text-nowrap" style="height:auto;min-height:32px;">'+roof_protrusion_template_qty+'</div>' );
 
 				//材料金額
 				var material_amt = "";
 				if (aData[9] != null && aData[9] != "")
 					material_amt = number_format(aData[9]);
 
-				$('td:eq(10)', nRow).html( '<div class="d-flex justify-content-center align-items-center text-center size12 text-nowrap" style="height:auto;min-height:32px;">'+material_amt+'</div>' );
+				$('td:eq(11)', nRow).html( '<div class="d-flex justify-content-center align-items-center text-center size12 text-nowrap" style="height:auto;min-height:32px;">'+material_amt+'</div>' );
 
 				//代工費用
 				var OEM_cost = "";
 				if (aData[10] != null && aData[10] != "")
 					OEM_cost = number_format(aData[10]);
 
-				$('td:eq(11)', nRow).html( '<div class="d-flex justify-content-center align-items-center text-center size12 text-nowrap" style="height:auto;min-height:32px;">'+OEM_cost+'</div>' );
+				$('td:eq(12)', nRow).html( '<div class="d-flex justify-content-center align-items-center text-center size12 text-nowrap" style="height:auto;min-height:32px;">'+OEM_cost+'</div>' );
 
 				//報價金額(未稅)
 				var quotation_amt = "";
 				if (aData[11] != null && aData[11] != "")
 					quotation_amt = number_format(aData[11]);
 
-				$('td:eq(12)', nRow).html( '<div class="d-flex justify-content-center align-items-center text-center size12 text-nowrap" style="height:auto;min-height:32px;">'+quotation_amt+'</div>' );
+				$('td:eq(13)', nRow).html( '<div class="d-flex justify-content-center align-items-center text-center size12 text-nowrap" style="height:auto;min-height:32px;">'+quotation_amt+'</div>' );
 
 				//報價單是否送出
 				var quotation_sended = "";
 				if (aData[12] != null && aData[12] != "")
 					quotation_sended = aData[12];
 					
-				$('td:eq(13)', nRow).html( '<div class="d-flex justify-content-center align-items-center text-center size12 text-nowrap" style="height:auto;min-height:32px;">'+quotation_sended+'</div>' );
+				$('td:eq(14)', nRow).html( '<div class="d-flex justify-content-center align-items-center text-center size12 text-nowrap" style="height:auto;min-height:32px;">'+quotation_sended+'</div>' );
 
 				//報價日期
 				var quotation_date = "";
 				if (aData[13] != null && aData[13] != "" && aData[13] != "0000-00-00")
 					quotation_date = aData[13];
 
-				$('td:eq(14)', nRow).html( '<div class="d-flex justify-content-center align-items-center text-center size12 text-nowrap" style="height:auto;min-height:32px;">'+quotation_date+'</div>' );
+				$('td:eq(15)', nRow).html( '<div class="d-flex justify-content-center align-items-center text-center size12 text-nowrap" style="height:auto;min-height:32px;">'+quotation_date+'</div>' );
 
 				//報價回簽日期
 				var quotation_return_date = "";
 				if (aData[26] != null && aData[26] != "" && aData[26] != "0000-00-00")
 					quotation_return_date = aData[26];
 
-				$('td:eq(15)', nRow).html( '<div class="d-flex justify-content-center align-items-center text-center size12 text-nowrap" style="height:auto;min-height:32px;">'+quotation_return_date+'</div>' );
+				$('td:eq(16)', nRow).html( '<div class="d-flex justify-content-center align-items-center text-center size12 text-nowrap" style="height:auto;min-height:32px;">'+quotation_return_date+'</div>' );
 
 				//預計進場日期
 				var estimated_arrival_date = "";
 				if (aData[14] != null && aData[14] != "" && aData[14] != "0000-00-00")
 					estimated_arrival_date = aData[14];
 
-				$('td:eq(16)', nRow).html( '<div class="d-flex justify-content-center align-items-center text-center size12 text-nowrap" style="height:auto;min-height:32px;">'+estimated_arrival_date+'</div>' );
+				$('td:eq(17)', nRow).html( '<div class="d-flex justify-content-center align-items-center text-center size12 text-nowrap" style="height:auto;min-height:32px;">'+estimated_arrival_date+'</div>' );
 
 				var url1 = "openfancybox_edit('/index.php?ch=edit&auto_seq="+aData[19]+"&fm=$fm',800,'96%','');";
 				var mdel = "myDel("+aData[19]+");";
@@ -552,7 +566,7 @@ $list_view
 						+'</div>';
 				}
 
-				$('td:eq(17)', nRow).html( '<div class="d-flex justify-content-center align-items-center text-center" style="height:auto;min-height:32px;">'+show_btn+'</div>' );
+				$('td:eq(18)', nRow).html( '<div class="d-flex justify-content-center align-items-center text-center" style="height:auto;min-height:32px;">'+show_btn+'</div>' );
 
 				//最後修改
 				var last_modify3 = (aData[18] != null && aData[18] != "") 
@@ -569,7 +583,7 @@ $list_view
 
 				if ((last_modify3 == null || last_modify3 == "") && (member_name == null || member_name == "")) {
 				
-				$('td:eq(18)', nRow).html('<div style="height:auto;min-height:32px;"></div>');
+				$('td:eq(19)', nRow).html('<div style="height:auto;min-height:32px;"></div>');
 
 				} else {
 

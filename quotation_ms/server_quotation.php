@@ -34,8 +34,8 @@
 
 	$aColumns = array( 'a.status1','a.status2','a.region','a.case_id','a.construction_id','b.engineering_name','a.engineering_qty','a.std_layer_template_qty','a.roof_protrusion_template_qty','a.material_amt','a.OEM_cost'
 		,'a.quotation_amt','a.quotation_sended','a.quotation_date','a.estimated_arrival_date','a.actual_entry_date','a.completion_date','a.makeby3','a.last_modify3','a.auto_seq','f.member_name'
-		,'a.confirm3','a.ContractingModel','a.company_id','g.company_name','g.short_name','a.quotation_return_date','a.update_count3');
-			
+		,'a.confirm3','a.ContractingModel','a.company_id','g.company_name','g.short_name','a.quotation_return_date','a.update_count3','a.Handler','e.employee_name');
+				
 	/* Indexed column (used for fast and accurate table cardinality) */
 	$sIndexColumn = "auto_seq";
 	
@@ -200,6 +200,7 @@
 		FROM   $sTable a
 		LEFT JOIN construction b ON b.construction_id = a.construction_id
 		LEFT JOIN memberinfo.member f on f.member_no = a.makeby3
+		LEFT JOIN employee e ON e.employee_id = a.Handler
 		LEFT JOIN company g ON g.company_id = a.company_id
 		$sWhere
 		$sOrder
