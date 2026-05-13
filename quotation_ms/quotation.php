@@ -595,7 +595,7 @@ $list_view
 										'title="累計修改次數：' + update_count_val + '次">' + 
 										update_count_val + '</span>';
 
-				$('td:eq(18)', nRow).html( 
+				$('td:eq(19)', nRow).html( 
 					'<div class="text-center" style="height:auto;min-height:32px;">' + 
 						last_modify3 + 
 						'<div>' + member_name + update_count_html + '</div>' + 
