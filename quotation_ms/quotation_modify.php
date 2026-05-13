@@ -311,9 +311,8 @@ if ($mDB->rowCount() > 0) {
 	}
 }
 
-$pro_id = "ContractingModel";
 //載入承攬模式
-$Qry="select caption from items where pro_id = '$pro_id' order by pro_id,orderby";
+$Qry="select caption from items where pro_id = 'ContractingModel' order by pro_id,orderby";
 $mDB->query($Qry);
 $select_ContractingModel = "";
 $select_ContractingModel .= "<option></option>";
